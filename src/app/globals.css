@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf9f6;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  
+  --primary: #6f4225;
+  --primary-foreground: #fdfbf7;
+  --secondary: #f5f1eb;
+  --secondary-foreground: #6f4225;
+  --muted: #f4f2f0;
+  --muted-foreground: #78716c;
+  --accent: #eaddd3;
+  --accent-foreground: #55311b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e7e2dc;
+  --input: #e7e2dc;
+  --ring: #6f4225;
+  --radius: 0.75rem;
+
+  --coffee-50: #fdfbf7;
+  --coffee-100: #f8f1e5;
+  --coffee-200: #eaddd3;
+  --coffee-300: #dcbaa2;
+  --coffee-400: #c18f6e;
+  --coffee-500: #a06a42;
+  --coffee-600: #87532e;
+  --coffee-700: #6f4225;
+  --coffee-800: #55311b;
+  --coffee-900: #3d2112;
+  --coffee-950: #221209;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-coffee-50: var(--coffee-50);
+  --color-coffee-100: var(--coffee-100);
+  --color-coffee-200: var(--coffee-200);
+  --color-coffee-300: var(--coffee-300);
+  --color-coffee-400: var(--coffee-400);
+  --color-coffee-500: var(--coffee-500);
+  --color-coffee-600: var(--coffee-600);
+  --color-coffee-700: var(--coffee-700);
+  --color-coffee-800: var(--coffee-800);
+  --color-coffee-900: var(--coffee-900);
+  --color-coffee-950: var(--color-coffee-950);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
 }
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Micro-animations and utility classes */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(227, 222, 216, 0.5);
+}
+
+.transition-all-custom {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide print layout element normally */
+.print-only {
+  display: none;
+}
+
+/* Thermal receipt & QR code window.print() support */
+@media print {
+  @page {
+    size: auto;
+    margin: 0mm; /* Removes default browser headers & footers (URL, page numbers, date) */
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Hide Next.js dashboard wrappers, sidebars, headers, buttons, and elements marked as no-print */
+  .no-print, aside, header, nav, button, .sidebar-container, .top-navbar {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  /* Reset page layout elements */
+  .min-h-screen, .flex, main, div {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Gold standard print isolation: make all elements invisible, then make receipt and QR print targets visible */
+  body * {
+    visibility: hidden;
+  }
+
+  #thermal-receipt, #thermal-receipt *,
+  #qr-print-section, #qr-print-section * {
+    visibility: visible;
+  }
+  
+  #thermal-receipt {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 80mm !important; /* Standard thermal roll width */
+    padding: 6mm !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  #qr-print-section {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .page-break-inside-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
